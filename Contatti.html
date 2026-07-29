@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat Therapy</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+
+      /* Sfondo giallo trasparente sopra l'immagine */
+      background-color: #ffd166;
+      background-image: 
+        linear-gradient(rgba(255, 209, 102, 0.6), rgba(255, 209, 102, 0.6)), 
+        url('gattosfondo3.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+
+
+      /* Centra il contenuto e dispone gli elementi uno sotto l'altro */
+      display: flex;
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center;     
+      text-align: center;      
+    }
+
+    /* Barra di navigazione in cima */
+    .menu-superiore {
+      position: absolute; 
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #FFA500; /* Arancione */
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+      gap: 15px;
+      z-index: 10; 
+    }  
+
+    /* Stile dei tasti della barra */
+    .btn-glow {
+      padding: 10px 20px;
+      color: white;
+      background-color: #ffd166;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease; 
+    }
+</style>
+<style>
+.sede-operativa{
+  color: #ffffff;
+     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); 
+}
+
+.sede-legale{
+color: #ffffff;
+     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); 
+}
+.il-ceo{
+color: #ffffff;
+ text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7); 
+}
+</style>
+
+</head>
+<body>
+
+<h1 class=sede-operativa>La sede principale si trova in via QuattroStagioni 1234 a Milano, numero di telefono +90123456 ed email catsrulez@inlook.it</h1>
+<h2 class=sede-legale>La sede legale si trova a in via QuattroFormaggi 5678 a Milano, numero di telefono +907891011 ed email dogsnot@inlook.it</h2>
+<h3><img src="ceo.jpg" alt=il-capo>
+<h4 class=il-ceo> CEO DELL'AZIENDA FELICE MAPENSIEROSO</h3>
+
+
+  <!-- BARRA DI NAVIGAZIONE IN CIMA -->
+  <nav class="menu-superiore">
+    <a href="Home.html" class="btn-glow">Home</a>
+    <a href="Chi siamo.html" class="btn-glow">Chi siamo</a>
+    <a href="Contatti.html" class="btn-glow">Contatti</a>
+  </nav>
+
+  <!-- SCRIPT 1: Effetto Zampine al movimento del mouse -->
+  <script>
+    document.addEventListener('mousemove', function(e) {
+      if (Math.random() < 0.08) { 
+        const zampa = document.createElement('div');
+        zampa.innerHTML = '🐾';
+        zampa.style.position = 'fixed';
+        zampa.style.left = e.clientX + 'px';
+        zampa.style.top = e.clientY + 'px';
+        zampa.style.pointerEvents = 'none';
+        zampa.style.fontSize = '20px';
+        zampa.style.opacity = '0.7';
+        zampa.style.transition = 'opacity 1s ease, transform 1s ease';
+        
+        document.body.appendChild(zampa);
+
+        setTimeout(() => {
+          zampa.style.opacity = '0';
+          zampa.style.transform = 'translateY(-10px)';
+        }, 50);
+
+        setTimeout(() => zampa.remove(), 1050);
+      }
+    });
+  </script>
+</body>
+</html>
+

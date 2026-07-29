@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat Therapy</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+
+      /* Sfondo giallo trasparente sopra l'immagine */
+      background-color: #ffd166;
+      background-image: 
+        linear-gradient(rgba(255, 209, 102, 0.6), rgba(255, 209, 102, 0.6)), 
+        url('gattosfondo1.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+
+      /* Centra il contenuto e dispone gli elementi uno sotto l'altro */
+      display: flex;
+      flex-direction: column; 
+      justify-content: center; 
+      align-items: center;     
+      text-align: center;      
+    }
+
+    /* Barra di navigazione in cima */
+    .menu-superiore {
+      position: absolute; 
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #FFA500; /* Arancione */
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+      gap: 15px;
+      z-index: 10; 
+    }  
+
+    /* Stile dei tasti della barra */
+    .btn-glow {
+      padding: 10px 20px;
+      color: white;
+      background-color: #ffd166;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease; 
+    }
+
+    /* Il testo parte nascosto con opacity: 0 */
+    .testo-titolo {
+      opacity: 0;
+      color: #ffffff;
+      font-weight: bold;
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+      /* Transizione fluida per farlo apparire gradualmente */
+      transition: opacity 1.5s ease-in-out; 
+    }
+
+    /* Dimensioni personalizzate per titolo e sottotitolo */
+    h1.testo-titolo {
+      font-size: 80px;
+      margin: 0 0 10px 0;
+    }
+
+    p.testo-titolo {
+      font-size: 24px;
+      margin: 0;
+    }
+
+    /* Classe aggiunta via JS per rendere visibile il testo */
+    .visibile {
+      opacity: 1 !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA DI NAVIGAZIONE IN CIMA -->
+  <nav class="menu-superiore">
+    <a href="Home.html" class="btn-glow">Home</a>
+    <a href="Chi siamo.html" class="btn-glow">Chi siamo</a>
+    <a href="Contatti.html" class="btn-glow">Contatti</a>
+  </nav>
+
+  <!-- TESTI CENTRATI CON ID DIVERSI -->
+  <h1 id="titolo-principale" class="testo-titolo">CAT THERAPY</h1>
+  <p id="sottotitolo" class="testo-titolo">Un gatto per i tuoi giorni difficili</p>
+
+  <!-- SCRIPT 1: Effetto Zampine al movimento del mouse -->
+  <script>
+    document.addEventListener('mousemove', function(e) {
+      if (Math.random() < 0.08) { 
+        const zampa = document.createElement('div');
+        zampa.innerHTML = '🐾';
+        zampa.style.position = 'fixed';
+        zampa.style.left = e.clientX + 'px';
+        zampa.style.top = e.clientY + 'px';
+        zampa.style.pointerEvents = 'none';
+        zampa.style.fontSize = '20px';
+        zampa.style.opacity = '0.7';
+        zampa.style.transition = 'opacity 1s ease, transform 1s ease';
+        
+        document.body.appendChild(zampa);
+
+        setTimeout(() => {
+          zampa.style.opacity = '0';
+          zampa.style.transform = 'translateY(-10px)';
+        }, 50);
+
+        setTimeout(() => zampa.remove(), 1050);
+      }
+    });
+  </script>
+
+  <!-- SCRIPT 2: Fa apparire sia il titolo che il sottotitolo dopo 2 secondi -->
+  <script>
+    setTimeout(function() {
+      // Seleziona entrambi gli elementi tramite i loro ID univoci
+      const titolo = document.getElementById('titolo-principale');
+      const sottotitolo = document.getElementById('sottotitolo');
+
+      // Aggiunge la classe .visibile ad entrambi
+      if (titolo) titolo.classList.add('visibile');
+      if (sottotitolo) sottotitolo.classList.add('visibile');
+    }, 2000);
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat Therapy</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+      justify-content: var;
+      
+
+      /* Sfondo giallo trasparente sopra l'immagine */
+      background-color: #ffd166;
+      background-image: 
+        linear-gradient(rgba(255, 209, 102, 0.6), rgba(255, 209, 102, 0.6)), 
+        url('gattosfondo2.jpg');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: cover;
+      background-attachment: fixed;
+
+      /* Centra il contenuto e dispone gli elementi uno sotto l'altro */
+      display: flex;
+      flex-direction: column; 
+      justify-content: flex-start; 
+      align-items: flex-start;     
+      text-align: left;
+      padding-left: 20 px;      
+    }
+
+    /* Barra di navigazione in cima */
+    .menu-superiore {
+      position: absolute; 
+      top: 0;
+      left: 0;
+      width: 100%;
+      background-color: #FFA500;
+      display: flex;
+      justify-content: center;
+      padding: 12px 0;
+      gap: 15px;
+      z-index: 10; 
+    }  
+
+    /* Stile dei tasti della barra */
+    .btn-glow {
+      padding: 10px 20px;
+      color: white;
+      background-color: #ffd166;
+      border: none;
+      border-radius: 6px;
+      font-size: 1em;
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.3s ease; 
+    }
+    
+   
+   
+     .titolo-tabella{
+    color: #ffffff;             
+      font-size: 28px;          
+      max-width: 800px;          
+     }
+   
+    .tabella{
+    color: white;
+    }
+
+    .proclama{
+    justify-content: flex-start;
+    color: #ffffff;
+    font-size: 80px;
+    margin-top: 80px;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+    }
+    .slogan{
+      color: #ffffff;             
+      font-size: 28px;          
+      max-width: 800px;  
+      margin: 50px 20px 20px 1px;      
+      text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);  
+     }
+
+    .testo-tabella{
+     color: #ffffff;
+     text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);  
+     }
+
+</style>
+
+
+
+</head>
+<body>
+  <h1 class=proclama>La Cat Therapy è una associazione no profit che tratta depressione e tristezza con la cura di meravigliosi animali domestici</h1>
+  <i class=slogan>La nostra è una terapia silenziosa: a volte la vicinanza di un gatto aiuta a calmare il cuore senza bisogno di parole</i>
+  <h2 class=titolo-tabella>Gatti disponibili:</h2>  
+  <table border="2">
+    <thead>
+      <tr>
+        <th class="testo-tabella">Foto</th>
+        <th class="testo-tabella">Nome</th> 
+        <th class="testo-tabella">Anni</th>
+        <th class="testo-tabella">Colore mantello</th>
+        <th class="testo-tabella">Colore occhi</th>
+        <th class="testo-tabella">Stato di salute</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><img src="Gatto vendita1.jpg" alt="Gatto bianco"></td>
+        <td class="testo-tabella">Yuki</td>
+        <td class="testo-tabella">3 anni</td>
+        <td class="testo-tabella">Bianco e arancione</td>
+        <td class="testo-tabella">Azzurri</td>
+        <td class="testo-tabella">Vaccinato, in buona salute e non ha il chip</td>
+      </tr>
+      <tr>
+        <td><img src="Gatto vendita2.jpg" alt="Gatto tigrato"></td>
+        <td class="testo-tabella">Tom</td>
+        <td class="testo-tabella">1 anno</td>
+        <td class="testo-tabella">Tigrato bianco, grigio e nero</td>
+        <td class="testo-tabella">Marroni</td>
+        <td class="testo-tabella">Vaccinato, in buona salute e non ha il chip</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- BARRA DI NAVIGAZIONE IN CIMA -->
+  <nav class="menu-superiore">
+    <a href="Home.html" class="btn-glow">Home</a>
+    <a href="Chi siamo.html" class="btn-glow">Chi siamo</a>
+    <a href="Contatti.html" class="btn-glow">Contatti</a>
+  </nav>
+
+<script>
+  document.addEventListener('mousemove', function(e) {
+    // Crea una zampina ogni tot pixel di movimento
+    if (Math.random() < 0.08) { 
+      const zampa = document.createElement('div');
+      zampa.innerHTML = '🐾';
+      zampa.style.position = 'fixed';
+      zampa.style.left = e.clientX + 'px';
+      zampa.style.top = e.clientY + 'px';
+      zampa.style.pointerEvents = 'none';
+      zampa.style.fontSize = '20px';
+      zampa.style.opacity = '0.7';
+      zampa.style.transition = 'opacity 1s ease, transform 1s ease';
+      
+      document.body.appendChild(zampa);
+
+      // Dissolve e rimuove la zampina dopo 1 secondo
+      setTimeout(() => {
+        zampa.style.opacity = '0';
+        zampa.style.transform = 'translateY(-10px)';
+      }, 50);
+
+      setTimeout(() => zampa.remove(), 1050);
+    }
+  });
+</script>
+</body>
+</html>
